@@ -316,6 +316,18 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
 .closing .guide-link { flex-basis: 100%; margin-top: 0; color: var(--green-ink); opacity: .9; }
 .closing .guide-link a { color: var(--green-ink); text-decoration-thickness: 2px; }
 @media (max-width: 820px) { .ad .wrap { grid-template-columns: 1fr; gap: 28px; } .ad { padding-block: 48px; } }
+/* Evidence */
+.sec-sub { color: var(--muted); max-width: 60ch; margin-top: 8px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.stat { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 6px; align-content: start; }
+.stat .num { font-family: var(--font-display, inherit); font-size: 34px; font-weight: 800; color: var(--green-text); line-height: 1; }
+.stat h3 { font-size: 17px; margin: 4px 0 0; }
+.stat p { margin: 0; color: var(--muted); font-size: 15px; }
+.stat .so { color: var(--ink); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 4px; }
+.honest { margin-top: 20px; max-width: 75ch; color: var(--muted); }
+.honest b { color: var(--ink); }
+@media (max-width: 980px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
 </style>
 
 <header class="top">
@@ -403,7 +415,7 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         <h2>Three steps, all on your phone.</h2>
       </div>
       <ol class="steps">
-        <li><span class="n">1</span><h3>Add your spending</h3><p>Snap a receipt, upload a bank statement, find a receipt email, or type a purchase in.</p></li>
+        <li><span class="n">1</span><h3>Add your spending</h3><p>Snap a receipt, upload a bank statement, or type a purchase in.</p></li>
         <li><span class="n">2</span><h3>Swipe to approve</h3><p>Each purchase shows up as a card. Swipe right to approve it, tap to change it, or skip it for later.</p></li>
         <li><span class="n">3</span><h3>Your budget is up to date</h3><p>Approved purchases go into your Excel budget, each with a note on where the amount came from.</p></li>
       </ol>
@@ -420,7 +432,7 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         <div class="benefit">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
           <h3>Every source, one place</h3>
-          <p>Snap receipts, upload statements, pull in receipt emails or type it in, and it all lands in one place.</p>
+          <p>Snap receipts, upload statements or type a purchase in, and it all lands in one place. Purchases already in your budget are left out, so nothing counts twice.</p>
         </div>
         <div class="benefit">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
@@ -438,6 +450,23 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
           <p>It fills in the Excel budget you already use, notes where each amount came from, and shows when you're close to your limit.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why we built it this way</p>
+        <h2>We asked students first.</h2>
+        <p class="sec-sub">5 Xavier students answered an 8-question survey on November 11, 2026. Every design choice below traces back to an answer.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="num">3 of 5</span><h3>log at least some purchases by hand</h3><p>and spend 1 to 5 minutes or more on every update.</p><p class="so">So: one statement and a few swipes replace the typing.</p></div>
+        <div class="stat"><span class="num">2 of 5</span><h3>forgot a purchase or got an amount wrong</h3><p>more than once in the last month.</p><p class="so">So: amounts come from the statement or the receipt, and duplicates are caught.</p></div>
+        <div class="stat"><span class="num">3 of 5</span><h3>would share statements only if they stay on the phone</h3><p>Privacy was the biggest worry.</p><p class="so">So: no bank login, no uploads. Even receipt photos are read on the phone.</p></div>
+        <div class="stat"><span class="num">5 of 5</span><h3>would trust it, but double-check it</h3><p>Nobody wanted it to work unseen.</p><p class="so">So: nothing goes in until you swipe, and new rows show up yellow in your spreadsheet.</p></div>
+      </div>
+      <p class="honest"><b>Where we were wrong:</b> 2 of the 5 said an app already logs their spending and they don't update a budget by hand. Case Closed is for the people who want their own Excel budget, like the student-club treasurer who answered “Yes, regularly.” Nationally, only 13.1% of Americans track every dollar (Verasight, May 2026, 1,000 adults).</p>
     </div>
   </section>
 
@@ -518,15 +547,19 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         </details>
         <details>
           <summary>Is my bank information safe?<span class="pm" aria-hidden="true">+</span></summary>
-          <p>The app never logs into your bank. Your receipts and statements are read on your phone and stay there. The only thing it sends is each purchase you approve, written as a row into your own Excel file on OneDrive.</p>
+          <p>The app never logs into your bank. Your receipts and statements are read on your phone and stay there. Receipt photos are read on the phone too, never uploaded. Nothing is sent anywhere: the purchases you approve are written into a copy of your Excel file that you save back to your device.</p>
         </details>
         <details>
           <summary>What if my receipt and my bank show different amounts?<span class="pm" aria-hidden="true">+</span></summary>
-          <p>The card shows both amounts, for example “Receipt $14.20” and “Bank $16.70,” and you tap the right one. Nothing goes in until you pick.</p>
+          <p>A tip or a pending charge can make them differ, like a $14.20 receipt and a $16.70 bank charge. If your budget already has the same store within a few days at a different amount, the card warns you before you add it twice. You also check every amount read off a receipt before it becomes a card.</p>
         </details>
         <details>
           <summary>What can I add?<span class="pm" aria-hidden="true">+</span></summary>
-          <p>Receipt photos and screenshots, bank or card statements saved as CSV or PDF, receipt emails, and purchases you type in yourself.</p>
+          <p>Receipt photos and screenshots, bank or card statements downloaded as CSV (tested with Chase, Wells Fargo, Capital One and Bank of America exports), and purchases you type in yourself. PDF statements and receipt emails are next on the list.</p>
+        </details>
+        <details>
+          <summary>Does it work with my budget?<span class="pm" aria-hidden="true">+</span></summary>
+          <p>Most likely. It reads any Excel budget that has a list of purchases with a date, a description and an amount. It finds that list on its own and shows you what it found before it changes anything.</p>
         </details>
       </div>
     </div>

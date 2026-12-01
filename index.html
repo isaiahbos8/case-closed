@@ -328,6 +328,21 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
 .honest b { color: var(--ink); }
 @media (max-width: 980px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
+/* Real app screenshots */
+.real { padding-block: 72px; }
+.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+.shot { margin: 0; display: grid; gap: 12px; align-content: start; }
+.shot-frame { border-radius: 28px; padding: 8px; background: var(--bezel, #12241B); box-shadow: 0 20px 40px -26px rgba(18, 36, 27, .6); }
+.shot-frame img { display: block; width: 100%; height: auto; border-radius: 21px; }
+.shot figcaption { display: grid; gap: 2px; }
+.shot figcaption .n { width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.shot figcaption span:last-child { color: var(--muted); font-size: 15px; }
+.shots-cta { margin-top: 28px; text-align: center; }
+@media (max-width: 900px) {
+  .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; overscroll-behavior-x: contain; }
+  .shot { scroll-snap-align: start; }
+  .real { padding-block: 48px; }
+}
 </style>
 
 <header class="top">
@@ -350,7 +365,7 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         <p class="sub">Snap a receipt or upload your bank statement, and the app fills in your Excel budget for you. You just swipe to approve each purchase.</p>
         <div class="ctas">
           <a class="btn" data-app href="case-closed-app.html" target="_blank" rel="noopener">Try the app</a>
-          <a class="btn ghost" href="#how">See how it works</a>
+          <a class="btn ghost" href="#demo">See the real app</a>
         </div>
         <p class="note">No bank login. Your receipts and statements stay on your phone.</p>
       </div>
@@ -471,41 +486,20 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
     </div>
   </section>
 
-  <section id="demo" class="demo">
+  <section id="demo" class="real">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">See it in action</p>
-        <h2>Add one bank statement to a sample budget.</h2>
-        <p class="lede">Upload the sample statement, then approve the purchases it finds. Watch them land in the Excel budget on the right. Everything here is example data.</p>
+        <p class="eyebrow">The real app</p>
+        <h2>Not a mockup. This is what you get.</h2>
+        <p class="sec-sub">Screenshots from the live app, using the example receipt and the sample budget. Try the same steps yourself in about two minutes.</p>
       </div>
-
-      <div class="demo-grid">
-        <div class="phone demo-phone">
-          <div class="screen">
-            <div class="notch"></div>
-            <div class="app-bar"><span class="back">&#8249; Sample budget</span><span class="count" id="dCount">November</span></div>
-            <div class="dstage" id="dStage"></div>
-            <div class="phone-actions" id="dActions" hidden>
-              <button type="button" class="pbtn" id="btnSkip">Skip</button>
-              <button type="button" class="pbtn go" id="btnApprove">Approve</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="sheet-panel">
-          <div class="panel-title"><h3>Your Excel budget</h3><span class="file">Sample budget.xlsx · Spending</span></div>
-          <div class="xl-scroll">
-            <table class="xl" aria-label="Spending sheet in the sample Excel budget">
-              <thead><tr><th class="rn"></th><th>Date</th><th>Store</th><th>Amount</th><th>Category</th><th>Card</th><th>Where it came from</th></tr></thead>
-              <tbody id="xlBody"></tbody>
-            </table>
-          </div>
-
-          <div class="panel-title"><h3>This month by category</h3></div>
-          <div class="cats" id="cats"></div>
-          <p class="demo-note">Yellow means you've used 90% of a category. Red means you're over.</p>
-        </div>
+      <div class="shots">
+        <figure class="shot"><div class="shot-frame"><img src="media/app-shots/1-start.jpg" alt="Case Closed app: Open your budget" width="390" height="780" loading="lazy"></div><figcaption><span class="n">1</span><b>Open your budget</b><span>Any Excel budget with a list of purchases. It never leaves your phone.</span></figcaption></figure>
+        <figure class="shot"><div class="shot-frame"><img src="media/app-shots/2-receipt.jpg" alt="Case Closed app: Snap a receipt" width="390" height="780" loading="lazy"></div><figcaption><span class="n">2</span><b>Snap a receipt</b><span>It reads the store, date and total on your phone. You check them.</span></figcaption></figure>
+        <figure class="shot"><div class="shot-frame"><img src="media/app-shots/3-swipe.jpg" alt="Case Closed app: Swipe to approve" width="390" height="780" loading="lazy"></div><figcaption><span class="n">3</span><b>Swipe to approve</b><span>Every purchase is a card. Nothing goes in without you.</span></figcaption></figure>
+        <figure class="shot"><div class="shot-frame"><img src="media/app-shots/4-spreadsheet.jpg" alt="Case Closed app: See it in your Excel" width="390" height="780" loading="lazy"></div><figcaption><span class="n">4</span><b>See it in your Excel</b><span>New rows show up yellow, exactly as they are in your file.</span></figcaption></figure>
       </div>
+      <p class="shots-cta"><a class="btn" data-app href="case-closed-app.html" target="_blank" rel="noopener">Try it yourself</a></p>
     </div>
   </section>
 
@@ -581,207 +575,6 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
 // The app file sits next to this page (on disk now, on GitHub Pages later).
 // Inside claude.ai the page can't reach that file, so the buttons use the published app link there.
 if (/claude/i.test(location.hostname)) { document.querySelectorAll('[data-app]').forEach(function (a) { a.href = 'https://claude.ai/artifact/GkjN322B77qTrjzqEhaLmt'; }); document.querySelectorAll('[data-guide]').forEach(function (a) { a.href = 'https://claude.ai/artifact/5R8XrLK7VvVtsZLSifmsWY'; }); }
-</script>
-<script>
-(function () {
-  var CATS = [
-    { name: "Housing", budget: 90000, spent: 80000 },
-    { name: "Food", budget: 25000, spent: 18000 },
-    { name: "Gas", budget: 12000, spent: 4800 },
-    { name: "Shopping", budget: 15000, spent: 6240 },
-    { name: "School supplies", budget: 10000, spent: 3150 },
-    { name: "Entertainment", budget: 6000, spent: 2500 },
-    { name: "Subscriptions", budget: 3000, spent: 2297 }
-  ];
-  var START_ROWS = [
-    { date: "11/01", store: "Campus Market", amt: 2410, cat: "Food", card: "Visa ••4821", src: "Receipt photo 11/1" },
-    { date: "11/02", store: "Bookstore", amt: 6240, cat: "Shopping", card: "Debit ••1093", src: "Typed in 11/2" }
-  ];
-  var FOUND = [
-    { date: "11/03", store: "Kroger", amt: 3862, cat: "Food", card: "Visa ••4821" },
-    { date: "11/05", store: "Corner Café", amt: null, receipt: 1420, bank: 1670, cat: "Food", card: "Visa ••4821" },
-    { date: "11/06", store: "Shell", amt: 3115, cat: "Gas", card: "Visa ••4821" },
-    { date: "11/06", store: "AMC Theatres", amt: 1850, cat: "Entertainment", card: "Visa ••4821" },
-    { date: "11/07", store: "Target", amt: 2249, cat: "Shopping", card: "Visa ••4821" },
-    { date: "11/07", store: "Spotify", amt: 1199, cat: "Subscriptions", card: "Visa ••4821" }
-  ];
-  var SRC = "Bank statement 11/8";
-
-  var state, stage = document.getElementById("dStage"), actions = document.getElementById("dActions"),
-      btnSkip = document.getElementById("btnSkip"), btnApprove = document.getElementById("btnApprove"),
-      count = document.getElementById("dCount"), xlBody = document.getElementById("xlBody"), catsEl = document.getElementById("cats");
-
-  function money(c) { return "$" + (c / 100).toFixed(2); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
-
-  function reset() {
-    state = {
-      cats: CATS.map(function (c) { return { name: c.name, budget: c.budget, spent: c.spent }; }),
-      rows: START_ROWS.slice(), queue: [], i: 0, added: 0, skipped: 0, phase: "start", lastNew: -1
-    };
-    renderStart(); renderSheet(); renderCats();
-  }
-
-  function totals() {
-    var b = 0, s = 0;
-    state.cats.forEach(function (c) { b += c.budget; s += c.spent; });
-    return { b: b, s: s };
-  }
-
-  function ringSVG() {
-    var t = totals(), pct = Math.min(t.s / t.b, 1), r = 26, C = 2 * Math.PI * r;
-    return '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="8"/>' +
-      '<circle cx="32" cy="32" r="' + r + '" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (C * pct).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 32 32)"/>' +
-      '<text x="32" y="36.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="var(--ink)">' + Math.round(t.s / t.b * 100) + '%</text></svg>';
-  }
-  function ringRow() {
-    var t = totals();
-    return '<div class="ring-row">' + ringSVG() + '<div><div class="lbl">Spent of ' + money(t.b) + '</div><div class="big">' + money(t.s) + '</div></div></div>';
-  }
-
-  function renderStart() {
-    actions.hidden = true; count.textContent = "November";
-    stage.innerHTML = ringRow() +
-      '<div class="start-box"><div class="file-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 13h6M9 16.5h6"/></svg><div><b>Sample bank statement</b><br><span class="mono" style="font-size:12px">november.csv</span></div></div>' +
-      '<button type="button" class="btn" id="btnUpload" style="width:100%">Upload statement</button>' +
-      '<p>The app reads the date, store, amount and card for each purchase.</p></div>';
-    document.getElementById("btnUpload").addEventListener("click", upload);
-  }
-
-  function upload() {
-    state.phase = "reading";
-    stage.innerHTML = ringRow() + '<p class="reading">Reading november.csv…</p>';
-    setTimeout(function () {
-      state.queue = FOUND.map(function (f) { var o = {}; for (var k in f) o[k] = f[k]; return o; });
-      state.i = 0; state.phase = "review";
-      renderCard();
-    }, 700);
-  }
-
-  function catOptions(sel) {
-    return state.cats.map(function (c) { return '<option' + (c.name === sel ? ' selected' : '') + '>' + c.name + '</option>'; }).join("");
-  }
-
-  function renderCard() {
-    if (state.i >= state.queue.length) return renderDone();
-    var p = state.queue[state.i];
-    count.textContent = "Review " + (state.i + 1) + " of " + state.queue.length;
-    var mismatch = p.receipt != null;
-    var amtHtml = mismatch ? (p.amt == null ? '<div class="amt" style="font-size:22px;color:var(--muted)">Pick one</div>' : '<div class="amt">' + money(p.amt) + '</div>') : '<div class="amt">' + money(p.amt) + '</div>';
-    var html = '<div class="dcards"><div class="pcard dcard" id="card" tabindex="0" aria-label="Purchase card. Use the Approve or Skip buttons, or swipe.">' +
-      '<span class="stamp" id="stOk">APPROVED</span><span class="stamp skip" id="stSkip">SKIPPED</span>' +
-      '<div class="src"><span>' + SRC + '</span><span class="mono">' + p.date + '</span></div>' +
-      '<div class="store">' + esc(p.store) + '</div>' + amtHtml +
-      '<dl><dt>Card</dt><dd>' + p.card + '</dd><dt><label for="catSel">Category</label></dt><dd><select class="cat" id="catSel">' + catOptions(p.cat) + '</select></dd></dl>';
-    if (mismatch) {
-      html += '<div class="flag-banner">Your receipt and your bank show different amounts. Tap the right one.</div>' +
-        '<div class="pick"><button type="button" data-v="' + p.receipt + '" aria-pressed="' + (p.amt === p.receipt) + '">Receipt<b>' + money(p.receipt) + '</b></button>' +
-        '<button type="button" data-v="' + p.bank + '" aria-pressed="' + (p.amt === p.bank) + '">Bank<b>' + money(p.bank) + '</b></button></div>';
-    }
-    html += '</div></div><p class="swipe-hint">Swipe right to approve, left to skip</p>';
-    stage.innerHTML = html;
-    actions.hidden = false;
-    btnApprove.disabled = p.amt == null;
-
-    document.getElementById("catSel").addEventListener("change", function (e) { p.cat = e.target.value; });
-    stage.querySelectorAll(".pick button").forEach(function (b) {
-      b.addEventListener("click", function () { p.amt = parseInt(b.getAttribute("data-v"), 10); renderCard(); });
-    });
-    attachSwipe(document.getElementById("card"), p);
-  }
-
-  function attachSwipe(card, p) {
-    var x0 = null, dx = 0, id = null;
-    card.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("select, button")) return;
-      x0 = e.clientX; dx = 0; id = e.pointerId; card.setPointerCapture(id); card.classList.add("dragging");
-    });
-    card.addEventListener("pointermove", function (e) {
-      if (x0 == null) return;
-      dx = e.clientX - x0;
-      if (dx > 0 && p.amt == null) dx = Math.min(dx, 30);
-      card.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 18) + "deg)";
-      document.getElementById("stOk").style.opacity = Math.max(0, Math.min(1, dx / 90));
-      document.getElementById("stSkip").style.opacity = Math.max(0, Math.min(1, -dx / 90));
-    });
-    function end() {
-      if (x0 == null) return;
-      x0 = null; card.classList.remove("dragging");
-      if (dx > 90 && p.amt != null) return decide(true);
-      if (dx < -90) return decide(false);
-      card.style.transform = ""; document.getElementById("stOk").style.opacity = 0; document.getElementById("stSkip").style.opacity = 0;
-    }
-    card.addEventListener("pointerup", end);
-    card.addEventListener("pointercancel", end);
-    card.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" && p.amt != null) decide(true);
-      if (e.key === "ArrowLeft") decide(false);
-    });
-  }
-
-  function decide(ok) {
-    var p = state.queue[state.i], card = document.getElementById("card");
-    if (!p || state.phase !== "review") return;
-    if (ok && p.amt == null) return;
-    state.phase = "anim";
-    btnApprove.disabled = true; btnSkip.disabled = true;
-    if (card) {
-      document.getElementById(ok ? "stOk" : "stSkip").style.opacity = 1;
-      card.style.transform = "translateX(" + (ok ? 340 : -340) + "px) rotate(" + (ok ? 18 : -18) + "deg)";
-      card.style.opacity = 0;
-    }
-    if (ok) {
-      var src = SRC;
-      if (p.receipt != null) src += " · receipt " + money(p.receipt) + " vs bank " + money(p.bank);
-      state.rows.push({ date: p.date, store: p.store, amt: p.amt, cat: p.cat, card: p.card, src: src });
-      state.lastNew = state.rows.length - 1;
-      state.cats.forEach(function (c) { if (c.name === p.cat) c.spent += p.amt; });
-      state.added++;
-      renderSheet(); renderCats();
-    } else {
-      state.skipped++;
-    }
-    setTimeout(function () {
-      btnSkip.disabled = false; state.i++; state.phase = "review"; renderCard();
-    }, 320);
-  }
-
-  function renderDone() {
-    state.phase = "done"; actions.hidden = true; count.textContent = "All reviewed";
-    var msg = "Added " + state.added + " purchase" + (state.added === 1 ? "" : "s") + " to Sample budget.";
-    var sk = state.skipped ? '<p>' + state.skipped + ' skipped. They stay in your review list for later.</p>' : '';
-    stage.innerHTML = ringRow() + '<div class="done"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
-      '<h3>' + msg + '</h3><p>Check the new rows in the Excel budget. Each one says where its amount came from.</p>' + sk +
-      '<button type="button" class="btn ghost" id="btnAgain" style="width:100%">Start over</button></div>';
-    document.getElementById("btnAgain").addEventListener("click", reset);
-  }
-
-  function renderSheet() {
-    var h = "";
-    state.rows.forEach(function (r, i) {
-      h += '<tr' + (i === state.lastNew ? ' class="new"' : '') + '><td class="rn">' + (i + 14) + '</td><td class="mono">' + r.date + '</td><td>' + esc(r.store) + '</td><td class="num">' + money(r.amt) +
-        '</td><td>' + r.cat + '</td><td>' + r.card + '</td><td class="src">' + esc(r.src) + '</td></tr>';
-    });
-    var blanks = Math.max(1, 7 - state.rows.length);
-    for (var b = 0; b < blanks; b++) h += '<tr class="empty"><td class="rn">' + (state.rows.length + b + 14) + '</td><td>.</td><td></td><td></td><td></td><td></td><td></td></tr>';
-    xlBody.innerHTML = h;
-  }
-
-  function renderCats() {
-    catsEl.innerHTML = state.cats.map(function (c) {
-      var pct = c.spent / c.budget, cls = pct > 1 ? "over" : pct >= 0.9 ? "warn" : "";
-      var tag = cls === "over" ? '<span class="tag over">Over budget</span>' : cls === "warn" ? '<span class="tag warn">Close to limit</span>' : "";
-      var left = c.budget - c.spent;
-      return '<div class="catrow ' + cls + '"><div class="top-line"><span><b>' + c.name + '</b>' + tag + '</span>' +
-        '<span class="nums">' + money(c.spent) + ' of ' + money(c.budget) + ' · ' + (left >= 0 ? money(left) + ' left' : money(-left) + ' over') + '</span></div>' +
-        '<div class="bar" role="progressbar" aria-label="' + c.name + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct * 100) + '"><i style="width:' + Math.min(pct * 100, 100).toFixed(1) + '%"></i></div></div>';
-    }).join("");
-  }
-
-  btnApprove.addEventListener("click", function () { decide(true); });
-  btnSkip.addEventListener("click", function () { decide(false); });
-  reset();
-})();
 </script>
 </body>
 </html>

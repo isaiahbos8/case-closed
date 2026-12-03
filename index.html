@@ -190,7 +190,7 @@ section { padding-block: 72px; }
 .chip-src.bad { border-color: var(--flag); background: var(--flag-soft); color: var(--flag-text); }
 
 /* Steps */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
 .steps li { display: grid; gap: 10px; align-content: start; padding-top: 20px; border-top: 2px solid var(--green); }
 .steps .n { font: 600 14px/1 var(--font-mono); color: var(--green-text); }
 .steps p { color: var(--muted); }
@@ -446,12 +446,14 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">How it works</p>
-        <h2>Three steps, all on your phone.</h2>
+        <h2>Four steps, all on your phone.</h2>
+        <p class="sec-sub">The same four steps are shown at the top of every screen in the app, so you always know where you are.</p>
       </div>
       <ol class="steps">
-        <li><span class="n">1</span><h3>Add your spending</h3><p>Snap a receipt, upload a bank statement, or type a purchase in.</p></li>
-        <li><span class="n">2</span><h3>Swipe to approve</h3><p>Each purchase shows up as a card. Check the category, then swipe right to approve it or left to skip it.</p></li>
-        <li><span class="n">3</span><h3>Your budget is up to date</h3><p>Approved purchases become new rows in your Excel budget. You save the updated file.</p></li>
+        <li><span class="n">1</span><h3>Pick your budget</h3><p>Open the Excel file you already keep. It stays on your phone.</p></li>
+        <li><span class="n">2</span><h3>Add spending</h3><p>Upload a bank statement, snap a receipt, or type a purchase in.</p></li>
+        <li><span class="n">3</span><h3>Swipe</h3><p>Each purchase is a card. Check the category, then swipe right to approve it or left to skip it.</p></li>
+        <li><span class="n">4</span><h3>Save</h3><p>Approved purchases become new rows in your budget. Save the updated copy and you're done.</p></li>
       </ol>
     </div>
   </section>

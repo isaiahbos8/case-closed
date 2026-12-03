@@ -398,14 +398,14 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
               <div class="src"><span>Bank statement 11/8</span><span class="mono">11/06</span></div>
               <div class="store">Shell</div>
               <div class="amt">$31.15</div>
-              <dl><dt>Card</dt><dd>Visa ••4821</dd><dt>Category</dt><dd>Gas</dd></dl>
+              <dl><dt>Paid with</dt><dd>Credit</dd><dt>Category</dt><dd>Gas</dd></dl>
             </div>
             <div class="pcard front">
               <span class="stamp">APPROVED</span>
               <div class="src"><span>Bank statement 11/8</span><span class="mono">11/03</span></div>
               <div class="store">Kroger</div>
               <div class="amt">$38.62</div>
-              <dl><dt>Card</dt><dd>Visa ••4821</dd><dt>Category</dt><dd>Food</dd></dl>
+              <dl><dt>Paid with</dt><dd>Credit</dd><dt>Category</dt><dd>Food</dd></dl>
             </div>
             <span class="touch"></span>
           </div>
@@ -450,8 +450,8 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
       </div>
       <ol class="steps">
         <li><span class="n">1</span><h3>Add your spending</h3><p>Snap a receipt, upload a bank statement, or type a purchase in.</p></li>
-        <li><span class="n">2</span><h3>Swipe to approve</h3><p>Each purchase shows up as a card. Swipe right to approve it, tap to change it, or skip it for later.</p></li>
-        <li><span class="n">3</span><h3>Your budget is up to date</h3><p>Approved purchases go into your Excel budget, each with a note on where the amount came from.</p></li>
+        <li><span class="n">2</span><h3>Swipe to approve</h3><p>Each purchase shows up as a card. Check the category, then swipe right to approve it or left to skip it.</p></li>
+        <li><span class="n">3</span><h3>Your budget is up to date</h3><p>Approved purchases become new rows in your Excel budget. You save the updated file.</p></li>
       </ol>
     </div>
   </section>
@@ -481,7 +481,7 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         <div class="benefit">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.5h17M9.5 3.5v17"/></svg></span>
           <h3>Your Excel, kept</h3>
-          <p>It fills in the Excel budget you already use, notes where each amount came from, and shows when you're close to your limit.</p>
+          <p>It fills in the Excel budget you already use, in the layout you already have, and shows when you're close to your limit.</p>
         </div>
       </div>
     </div>
@@ -541,7 +541,7 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         <figure class="shot"><div class="shot-frame"><img src="media/app-shots/1-start.jpg" alt="Case Closed app: Open your budget" width="390" height="780" loading="lazy"></div><figcaption><span class="n">1</span><b>Open your budget</b><span>Any Excel budget with a list of purchases. It never leaves your phone.</span></figcaption></figure>
         <figure class="shot"><div class="shot-frame"><img src="media/app-shots/2-receipt.jpg" alt="Case Closed app: Snap a receipt" width="390" height="780" loading="lazy"></div><figcaption><span class="n">2</span><b>Snap a receipt</b><span>It reads the store, date and total on your phone. You check them.</span></figcaption></figure>
         <figure class="shot"><div class="shot-frame"><img src="media/app-shots/3-swipe.jpg" alt="Case Closed app: Swipe to approve" width="390" height="780" loading="lazy"></div><figcaption><span class="n">3</span><b>Swipe to approve</b><span>Every purchase is a card. Nothing goes in without you.</span></figcaption></figure>
-        <figure class="shot"><div class="shot-frame"><img src="media/app-shots/4-spreadsheet.jpg" alt="Case Closed app: See it in your Excel" width="390" height="780" loading="lazy"></div><figcaption><span class="n">4</span><b>See it in your Excel</b><span>New rows show up yellow, exactly as they are in your file.</span></figcaption></figure>
+        <figure class="shot"><div class="shot-frame"><img src="media/app-shots/4-spreadsheet.jpg" alt="Case Closed app: See it in your Excel" width="390" height="780" loading="lazy"></div><figcaption><span class="n">4</span><b>See it in your Excel</b><span>New rows show up yellow, exactly as they'll be in your file.</span></figcaption></figure>
       </div>
       <p class="shots-cta"><a class="btn" data-app href="case-closed-app.html" target="_blank" rel="noopener">Try it yourself</a></p>
     </div>
@@ -594,11 +594,11 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
         </details>
         <details>
           <summary>What can I add?<span class="pm" aria-hidden="true">+</span></summary>
-          <p>Receipt photos and screenshots, bank or card statements downloaded as CSV (tested with Chase, Wells Fargo, Capital One and Bank of America exports), and purchases you type in yourself. PDF statements and receipt emails are next on the list.</p>
+          <p>Receipt photos and screenshots, bank or card statements downloaded as CSV (tested with Chase, Wells Fargo, Capital One and Bank of America exports), and purchases you type in yourself. Receipt emails, PDF statements and updating a budget in OneDrive directly are next on the list.</p>
         </details>
         <details>
           <summary>Does it work with my budget?<span class="pm" aria-hidden="true">+</span></summary>
-          <p>Most likely. It reads any Excel budget that has a list of purchases with a date, a description and an amount. It finds that list on its own and shows you what it found before it changes anything.</p>
+          <p>Most likely. It reads any Excel (.xlsx) budget that has a list of purchases with a date, a description and an amount. If it hasn't seen your layout before, it finds that list on its own and shows you what it found before it adds anything. New purchases go into that same list, never a new sheet. A Google Sheet has to be downloaded as Excel first.</p>
         </details>
       </div>
     </div>

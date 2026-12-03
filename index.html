@@ -326,6 +326,25 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
 .stat .so { color: var(--ink); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 4px; }
 .honest { margin-top: 20px; max-width: 75ch; color: var(--muted); }
 .honest b { color: var(--ink); }
+.cmp-scroll { margin-top: 28px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.cmp thead th { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cmp tbody th { font-family: var(--font-display, inherit); font-size: 17px; white-space: nowrap; }
+.cmp td { color: var(--muted); }
+.cmp tr.gone th, .cmp tr.gone td { color: var(--muted); }
+.cmp tr.gone td { font-weight: 600; }
+.cmp tr.us { background: var(--flag-soft); }
+.cmp tr.us th, .cmp tr.us td { color: var(--ink); font-weight: 600; border-bottom: none; }
+.cmp-src { margin-top: 10px; font-size: 13px; color: var(--muted); }
+@media (max-width: 720px) {
+  .cmp thead { display: none; }
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; }
+  .cmp tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .cmp th, .cmp td { padding: 2px 0; border: none; }
+  .cmp tbody th { margin-bottom: 4px; }
+  .cmp td::before { content: attr(data-l) ": "; color: var(--ink); font-weight: 600; }
+}
 @media (max-width: 980px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
 /* Real app screenshots */
@@ -483,6 +502,31 @@ footer { padding-block: 28px; font-size: 14px; color: var(--muted); }
       </div>
       <p class="honest"><b>Where we were wrong:</b> 2 of the 5 said an app already logs their spending and they don't update a budget by hand. Case Closed is for the people who want their own Excel budget, like the student-club treasurer who answered “Yes, regularly.” Nationally, only 13.1% of Americans track every dollar (Verasight, May 2026, 1,000 adults).</p>
       <p class="honest"><b>Then someone tried it.</b> Our first tester said the app “felt overwhelming” and they “got kind of lost.” So every screen now shows which of the four steps you're on, and a Spreadsheet tab shows exactly which rows the app added, in yellow, before you save.</p>
+    </div>
+  </section>
+
+  <section id="compare" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Compared with what's out there</p>
+        <h2>Free, no bank login, and it's still your spreadsheet.</h2>
+        <p class="sec-sub">Microsoft's Excel budgeting tool and Mint have both shut down. The automatic tools left charge about $100 a year, and most connect to your bank.</p>
+      </div>
+      <div class="cmp-scroll">
+        <table class="cmp">
+          <thead><tr><th scope="col">Option</th><th scope="col">Cost</th><th scope="col">Fills in your own spreadsheet?</th><th scope="col">Needs your bank login?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tiller</th><td data-l="Cost">$99 a year</td><td data-l="Your own spreadsheet">Yes, a Google Sheets or Excel workbook connected to Tiller</td><td data-l="Bank login">Yes</td></tr>
+            <tr><th scope="row">YNAB</th><td data-l="Cost">$109 a year (free for a year for college students)</td><td data-l="Your own spreadsheet">No, budgets live in its app</td><td data-l="Bank login">Optional</td></tr>
+            <tr><th scope="row">Monarch Money</th><td data-l="Cost">$99.99 a year</td><td data-l="Your own spreadsheet">No, budgets live in its app</td><td data-l="Bank login">Yes</td></tr>
+            <tr class="gone"><th scope="row">Money in Excel</th><td data-l="Status" colspan="3">Shut down June 30, 2023</td></tr>
+            <tr class="gone"><th scope="row">Mint</th><td data-l="Status" colspan="3">Shut down March 23, 2024</td></tr>
+            <tr class="us"><th scope="row">Case Closed</th><td data-l="Cost">Free</td><td data-l="Your own spreadsheet">Yes, any Excel budget, in the layout you already use</td><td data-l="Bank login">No. You bring a statement or a receipt photo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="honest"><b>Where they win:</b> Tiller and Monarch update on their own every day. Case Closed asks you to download a statement or snap a receipt. We traded automation for privacy, cost and keeping your own file, because 3 of the 5 students we asked would share their data only if it stays on their phone.</p>
+      <p class="cmp-src">Prices from each company's own pricing page, checked December 1, 2026.</p>
     </div>
   </section>
 
